@@ -225,10 +225,13 @@ def run_entity_resolution(conn: sqlite3.Connection, tender_id: str) -> dict:
     bidder_stats = resolve_bidders(conn, vendors)
     entities = resolve_shared_entities(vendors)
     links = shared_links(entities)
+    # Data gaps are reported for this tender's bidders only, not for the whole registry.
+    bidders = {r["vendor_id"] for r in fetch_all(conn, "SELECT vendor_id FROM bids WHERE tender_id = ? AND vendor_id IS NOT NULL",
+                                                  (tender_id,))}
     data_quality = [
         {"vendor_id": v["vendor_id"], "issue": "DIRECTORS_UNAVAILABLE",
          "detail": "Director / ownership information is not available in the vendor registry."}
-        for v in vendors if not v.get("directors")
+        for v in vendors if not v.get("directors") and v["vendor_id"] in bidders
     ]
     result = {
         "tender_id": tender_id,

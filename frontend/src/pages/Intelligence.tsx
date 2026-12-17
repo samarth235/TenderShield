@@ -34,7 +34,10 @@ export function Intelligence() {
 
   const s = sim.data!;
   const bidders = tender.data?.bidders ?? [];
-  const alias = (vid: string) => bidders.find((x) => x.vendor_id === vid)?.alias ?? vid;
+  const alias = (vid: string) => {
+    const b = bidders.find((x) => x.vendor_id === vid);
+    return b?.alias ?? b?.name ?? vid;
+  };
   const median = s.baseline.median ?? 0;
   const isPicked = (v: [string, string]) => v[0] === pair[0] && v[1] === pair[1];
   const d = detail.data;

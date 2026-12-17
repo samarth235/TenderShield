@@ -40,6 +40,7 @@ class TamperRequest(BaseModel):
 
 class BidderRecord(BaseModel):
     vendor_id: Optional[str] = None
+    alias: Optional[str] = Field(None, description="Short label such as 'Vendor A'; assigned in upload order if omitted")
     name: str
     gstin: Optional[str] = None
     registered_address: Optional[str] = None

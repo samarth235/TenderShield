@@ -19,7 +19,8 @@ SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
 
 
 def create_tender_from_pdf(conn: sqlite3.Connection, content: bytes, filename: str, tender_id: str | None,
-                           title: str | None, department: str | None, bid_deadline: str | None) -> dict:
+                           title: str | None, department: str | None, bid_deadline: str | None,
+                           estimated_value_cr: float | None = None, published_on: str | None = None) -> dict:
     if not content.startswith(b"%PDF"):
         raise ValueError("Uploaded file is not a PDF")
     tender_id = tender_id or f"UP-{uuid.uuid4().hex[:8].upper()}"
@@ -33,8 +34,8 @@ def create_tender_from_pdf(conn: sqlite3.Connection, content: bytes, filename: s
     path.write_bytes(content)
     conn.execute(
         "INSERT INTO tenders (tender_id, title, department, estimated_value_cr, published_on, bid_deadline, status,"
-        " is_current, source, meta) VALUES (?, ?, ?, NULL, NULL, ?, 'UNDER_EVALUATION', 1, 'upload', '{}')",
-        (tender_id, title or path.stem, department, bid_deadline),
+        " is_current, source, meta) VALUES (?, ?, ?, ?, ?, ?, 'UNDER_EVALUATION', 1, 'upload', '{}')",
+        (tender_id, title or path.stem, department, estimated_value_cr, published_on, bid_deadline),
     )
     doc = register_document(conn, document_id=f"DOC-{tender_id}-TENDER", tender_id=tender_id, vendor_id=None,
                             kind="tender", path=path)
@@ -58,16 +59,22 @@ def add_bidders(conn: sqlite3.Connection, tender_id: str, bidders: list[dict]) -
     if not conn.execute("SELECT 1 FROM tenders WHERE tender_id = ?", (tender_id,)).fetchone():
         raise LookupError(f"Unknown tender {tender_id}")
     added = []
-    for b in bidders:
+    # Bidders get short labels ("Vendor A", "Vendor B", ...) in upload order, as in the demo tender,
+    # so pickers and graph nodes have something readable to show. An explicit alias wins.
+    existing = conn.execute("SELECT COUNT(*) FROM bids WHERE tender_id = ?", (tender_id,)).fetchone()[0]
+    for n, b in enumerate(bidders, start=existing):
         vendor_id = b.get("vendor_id") or f"U{uuid.uuid4().hex[:6].upper()}"
+        alias = b.get("alias") or (f"Vendor {chr(ord('A') + n)}" if n < 26 else None)
         if not conn.execute("SELECT 1 FROM vendors WHERE vendor_id = ?", (vendor_id,)).fetchone():
             conn.execute(
                 "INSERT INTO vendors (vendor_id, alias, name, gstin, pan, registered_address, phone, email, incorporated,"
-                " msme, directors, meta) VALUES (?, NULL, ?, ?, NULL, ?, ?, ?, NULL, 0, ?, ?)",
-                (vendor_id, b["name"], b.get("gstin"), b.get("registered_address"), b.get("phone"), b.get("email"),
+                " msme, directors, meta) VALUES (?, ?, ?, ?, NULL, ?, ?, ?, NULL, 0, ?, ?)",
+                (vendor_id, alias, b["name"], b.get("gstin"), b.get("registered_address"), b.get("phone"), b.get("email"),
                  dumps(b.get("directors") or []), dumps({"source": "upload",
                                                          "directors_available": bool(b.get("directors"))})),
             )
+        elif alias:
+            conn.execute("UPDATE vendors SET alias = ? WHERE vendor_id = ? AND alias IS NULL", (alias, vendor_id))
         conn.execute(
             "INSERT INTO bids (tender_id, vendor_id, bidder_name, bidder_gstin, amount_cr, submitted_at, outcome, rank)"
             " VALUES (?, ?, ?, ?, ?, ?, 'PENDING', NULL)",
@@ -99,6 +106,7 @@ def parse_bidders_csv(text: str) -> list[dict]:
             continue
         rows.append({
             "vendor_id": row.get("vendor_id") or None,
+            "alias": row.get("alias") or None,
             "name": row["name"],
             "gstin": row.get("gstin") or None,
             "registered_address": row.get("registered_address") or None,

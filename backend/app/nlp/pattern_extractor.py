@@ -21,7 +21,8 @@ WORD_NUMBERS = {
 NUM = r"(\d+(?:\.\d+)?|" + "|".join(WORD_NUMBERS) + r")"
 AMOUNT = re.compile(r"(?:Rs\.?|INR|₹)\s*([\d,]+(?:\.\d+)?)\s*(crore|cr\b|lakh|lac)", re.I)
 AT_LEAST = r"(?:at least|minimum of|not less than|no less than|a minimum of)"
-REQUIREMENT_VERB = re.compile(r"\b(shall|must|is required|are required|desirable|preferred)\b", re.I)
+# "should" is how many Indian RFPs (for example Smart City SPV tenders) word their eligibility criteria.
+REQUIREMENT_VERB = re.compile(r"\b(shall|must|should|is required|are required|desirable|preferred)\b", re.I)
 OPTIONAL = re.compile(r"\b(desirable|preferred|considered favourably|optional)\b", re.I)
 
 
@@ -68,7 +69,7 @@ PATTERNS: list[tuple[str, str, str, Any, dict | None]] = [
     ("solvency_amount_cr", r"\bsolvency\b", "gte", lambda t: amount_in(t, "crore"), None),
     ("years_in_operation", r"\bin (?:operation|existence)\b|\byears of experience\b", "gte",
      _count(AT_LEAST + r"\s+" + NUM + r"\s+years"), None),
-    ("similar_projects_5y", r"\bsimilar (?:projects|works)\b", "gte", _count(AT_LEAST + r"\s+" + NUM + r"\s+similar"), None),
+    ("similar_projects_5y", r"\bsimilar (?:projects|works|services)\b", "gte", _count(AT_LEAST + r"\s+" + NUM + r"\s+similar"), None),
     ("similar_projects_value_cr", r"\baggregate value\b", "gte", lambda t: amount_in(t, "crore"), None),
     ("technical_staff", r"\btechnical (?:personnel|staff|manpower)\b", "gte",
      _count(AT_LEAST + r"\s+" + NUM + r"\s+technical"), None),
@@ -78,7 +79,7 @@ PATTERNS: list[tuple[str, str, str, Any, dict | None]] = [
     ("pan_available", r"\bPAN\b|Permanent Account Number", "is_true", True, None),
     ("blacklisted", r"\bblacklisted\b|\bdebarred\b", "is_false", False, None),
     ("ownership_disclosure", r"Director Identification|beneficial owners?|ownership details", "is_true", True, None),
-    ("power_of_attorney", r"Power of Attorney", "is_true", True, None),
+    ("power_of_attorney", r"Power of (?:Attorney|authori[sz]ation)", "is_true", True, None),
     ("udyam_registered", r"\bUdyam\b", "is_true", True,
      {"metric": "claims_msme_exemption", "operator": "is_true", "threshold": True}),
     ("emd_amount_lakh", r"Earnest Money|\bEMD\b", "gte", lambda t: amount_in(t, "lakh"), None),

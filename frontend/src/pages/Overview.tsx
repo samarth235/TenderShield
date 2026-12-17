@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { BidSpread, Donut, StackBar } from "../components/charts";
+import { WaveLines } from "../components/motion";
 import { ErrorCard } from "../components/NotLoaded";
 import { Button, Callout, Card, LevelBadge, LoadingBlock, PageHead, StatTile, StatusBadge } from "../components/ui";
 import { CATEGORY_LABEL, fmtCr, fmtDateTime, levelColor, prettyTitle, shortTitle } from "../lib/format";
@@ -34,6 +35,7 @@ export function Landing() {
   return (
     <div className="stack" style={{ gap: 22 }}>
       <section className="hero">
+        <WaveLines className="hero__waves" color="rgb(27 58 92 / 0.14)" yGap={30} />
         <div className="hero__copy">
           <span className="hero__eyebrow">SDG 9.3 · Procurement restructuring and assurance</span>
           <h1>Start with the tender. <em>End with a case file.</em></h1>
@@ -309,7 +311,7 @@ export function Overview() {
                 return (
                   <tr key={b.vendor_id} className="clickable" onClick={() => navigate(`/graph?focus=${b.vendor_id}`)}>
                     <td style={{ minWidth: 0 }}>
-                      <div style={{ fontWeight: 600 }}>{b.alias}</div>
+                      <div style={{ fontWeight: 600 }}>{b.alias ?? b.name}</div>
                       <div className="muted truncate" style={{ fontSize: 12 }} title={b.name}>
                         {b.name}
                       </div>

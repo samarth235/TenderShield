@@ -111,6 +111,8 @@ def demo_load(analyze: bool = Query(False, description="Also run the full analys
     summary.pop("documents")
     if analyze:
         summary["analysis"] = pipeline.run_analysis(DEMO_TENDER_ID)
+        for extra in summary.get("also_loaded", []):
+            pipeline.run_analysis(extra["tender_id"])
     return summary
 
 
@@ -470,12 +472,14 @@ async def upload_tender(
     department: Optional[str] = Form(None),
     bid_deadline: Optional[str] = Form(None),
     method: Optional[str] = Form(None),
+    estimated_value_cr: Optional[float] = Form(None),
+    published_on: Optional[str] = Form(None),
 ) -> dict:
     content = await file.read()
     with session() as conn:
         try:
             created = create_tender_from_pdf(conn, content, file.filename or "tender.pdf", tender_id, title,
-                                             department, bid_deadline)
+                                             department, bid_deadline, estimated_value_cr, published_on)
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         rulebook = extract_rulebook(conn, created["tender_id"], method)

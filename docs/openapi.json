@@ -2911,6 +2911,18 @@
             ],
             "title": "Vendor Id"
           },
+          "alias": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alias",
+            "description": "Short label such as 'Vendor A'; assigned in upload order if omitted"
+          },
           "name": {
             "type": "string",
             "title": "Name"
@@ -3215,6 +3227,28 @@
               }
             ],
             "title": "Method"
+          },
+          "estimated_value_cr": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Estimated Value Cr"
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published On"
           }
         },
         "type": "object",

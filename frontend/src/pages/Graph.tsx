@@ -7,7 +7,7 @@ import { api } from "../api/client";
 import type { GraphNode, GraphView, RelationshipPath } from "../api/types";
 import { ErrorCard, NotLoaded } from "../components/NotLoaded";
 import { Badge, Button, Card, LevelBadge, LoadingBlock, PageHead, Switch } from "../components/ui";
-import { humanize } from "../lib/format";
+import { humanize, vendorLabel } from "../lib/format";
 import { isNotLoaded, useTid, useFindings, useGraph, useTender } from "../lib/hooks";
 
 // Tokens are color-mix() expressions, which Cytoscape cannot parse; resolve them to rgb() via a probe element.
@@ -37,6 +37,8 @@ function buildElements(view: GraphView, toggles: Toggles, levels: Record<string,
         ...n,
         id: n.id,
         label: n.type === "address" ? String(n.label).split(",").slice(0, 2).join(",") : String(n.label),
+        // Vendor boxes grow with their label, so a full company name is never cropped.
+        w: n.type === "vendor" ? Math.max(n.is_bidder ? 76 : 58, Math.min(220, String(n.label).length * 7 + 18)) : undefined,
         level: n.type === "vendor" ? levels[String(n.vendor_id)] ?? "NONE" : "NONE",
       },
       classes: [n.type, n.is_current ? "current" : "", n.type === "vendor" && levels[String(n.vendor_id)] ? `lvl-${levels[String(n.vendor_id)]}` : ""].join(" "),
@@ -81,7 +83,7 @@ function style(): cytoscape.StylesheetJson {
       selector: "node.vendor",
       style: {
         shape: "round-rectangle",
-        width: 58,
+        width: "data(w)",
         height: 34,
         "background-color": cssVar("--brand"),
         color: "#ffffff",
@@ -89,9 +91,10 @@ function style(): cytoscape.StylesheetJson {
         "text-margin-y": 0,
         "font-size": 11,
         "font-weight": 600,
+        "text-max-width": "210px",
       },
     },
-    { selector: "node.vendor[?is_bidder]", style: { width: 76, height: 38, "font-size": 12 } },
+    { selector: "node.vendor[?is_bidder]", style: { height: 38, "font-size": 12 } },
     { selector: "node.lvl-HIGH", style: { "border-color": cssVar("--high"), "border-width": 4 } },
     { selector: "node.lvl-MEDIUM", style: { "border-color": cssVar("--medium"), "border-width": 4 } },
     { selector: "node.lvl-LOW", style: { "border-color": cssVar("--low"), "border-width": 3 } },
@@ -153,7 +156,7 @@ export function GraphPage() {
   const [toggles, setToggles] = useState<Toggles>({ tenders: false, documents: false, contacts: false });
   const [selected, setSelected] = useState<GraphNode | null>(null);
   const [neighbours, setNeighbours] = useState<GraphNode[]>([]);
-  const [pair, setPair] = useState<[string, string]>(["V001", "V002"]);
+  const [pair, setPair] = useState<[string, string]>(["", ""]);
   const [paths, setPaths] = useState<RelationshipPath[] | null>(null);
   const [tracing, setTracing] = useState(false);
   const [traceError, setTraceError] = useState("");
@@ -230,6 +233,13 @@ export function GraphPage() {
     a.edgesWith(b).removeClass("faded").addClass("hl");
   };
 
+  // Default the relationship picker to the tender's first two bidders whenever the tender changes.
+  const bidderIds = (tender.data?.bidders ?? []).map((b) => b.vendor_id).join(",");
+  useEffect(() => {
+    const ids = bidderIds ? bidderIds.split(",") : [];
+    setPair([ids[0] ?? "", ids[1] ?? ids[0] ?? ""]);
+  }, [bidderIds]);
+
   if (graph.isLoading) return <LoadingBlock rows={8} />;
   if (graph.error) return isNotLoaded(graph.error) ? <NotLoaded what="relationship graph" /> : <ErrorCard error={graph.error} />;
   const bidders = tender.data?.bidders ?? [];
@@ -276,13 +286,13 @@ export function GraphPage() {
                   >
                     {bidders.map((b) => (
                       <option key={b.vendor_id} value={b.vendor_id}>
-                        {b.alias}
+                        {vendorLabel(b)}
                       </option>
                     ))}
                   </select>
                 ))}
               </div>
-              <Button variant="primary" icon={<Waypoints size={15} />} loading={tracing} onClick={explain} disabled={pair[0] === pair[1]}>
+              <Button variant="primary" icon={<Waypoints size={15} />} loading={tracing} onClick={explain} disabled={!pair[0] || pair[0] === pair[1]}>
                 Trace connection
               </Button>
               {traceError && <p style={{ color: "var(--fail)", fontSize: 13 }}>Could not trace the connection: {traceError}</p>}
@@ -342,7 +352,7 @@ export function GraphPage() {
             <div className="grid grid--2" style={{ gap: 10, fontSize: 13 }}>
               {Object.entries(graph.data!.stats.nodes).map(([k, v]) => (
                 <div key={k} className="row row--between">
-                  <span className="muted">{humanize(k)}s</span>
+                  <span className="muted">{plural(humanize(k))}</span>
                   <b className="mono">{v}</b>
                 </div>
               ))}
@@ -352,4 +362,9 @@ export function GraphPage() {
       </div>
     </>
   );
+}
+
+/** "Address" -> "Addresses", "Vendor" -> "Vendors". */
+function plural(word: string) {
+  return /(s|x|z|ch|sh)$/i.test(word) ? `${word}es` : `${word}s`;
 }
