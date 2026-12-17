@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 
 import { EvidenceStack } from "../components/EvidenceStack";
 import { BrandMark } from "../components/Layout";
+import { WaveLines } from "../components/motion";
 import { Button, Callout } from "../components/ui";
 import { useAuth } from "../lib/auth";
 
@@ -29,6 +30,7 @@ export function Login() {
   return (
     <div className="login">
       <aside className="login__brand">
+        <WaveLines className="login__waves" color="rgb(27 58 92 / 0.11)" xGap={14} />
         <a href="/product" className="brand" aria-label="About TenderShield">
           <BrandMark />
           <div>

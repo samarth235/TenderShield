@@ -20,6 +20,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { BrandMark } from "../components/Layout";
+import { CountUp, DotGrid, WaveLines } from "../components/motion";
 import "../styles/product.css";
 
 const WORKSPACE = "/";
@@ -103,12 +104,15 @@ function Nav() {
 function Hero() {
   return (
     <section className="pp-hero" data-enter>
-      <div className="pp-hero__ground" aria-hidden />
+      <div className="pp-hero__ground" aria-hidden>
+        <WaveLines className="pp-hero__waves" />
+      </div>
       <div className="pp-wrap pp-hero__inner">
         <div className="pp-hero__copy">
           <p className="pp-eyebrow">For audit offices, vigilance cells and procurement authorities</p>
-          <h1>
-            Tender assurance <em>auditors can defend.</em>
+          <h1 className="pp-reveal">
+            <span className="pp-reveal__line"><span>Tender assurance</span></span>{" "}
+            <em className="pp-reveal__line"><span>auditors can defend.</span></em>
           </h1>
           <p className="pp-hero__lede">
             TenderShield reads the tender and every bid, checks each eligibility rule, maps who is connected to whom
@@ -149,10 +153,10 @@ function AppFrame() {
           <div className="pp-frame__eyebrow">Tender TN-2026-014 · demonstration data</div>
           <div className="pp-frame__title">Integrated Traffic Management System &amp; Smart Road Works</div>
           <div className="pp-frame__stats">
-            <div><b>6</b><span>Bidders</span></div>
-            <div><b>18</b><span>Rules extracted</span></div>
-            <div><b>108</b><span>Checks run</span></div>
-            <div className="hot"><b>1</b><span>Escalated</span></div>
+            <div><b><CountUp to={6} delay={700} /></b><span>Bidders</span></div>
+            <div><b><CountUp to={18} delay={780} /></b><span>Rules extracted</span></div>
+            <div><b><CountUp to={108} delay={860} /></b><span>Checks run</span></div>
+            <div className="hot"><b><CountUp to={1} delay={940} /></b><span>Escalated</span></div>
           </div>
           <div className="pp-frame__grid">
             <div className="pp-frame__card">
@@ -487,6 +491,7 @@ function Integrity() {
 function Close() {
   return (
     <section className="pp-section pp-close">
+      <DotGrid className="pp-close__dots" />
       <div className="pp-wrap pp-close__inner">
         <h2>Bring one live tender. Leave with a case file.</h2>
         <p className="pp-sub pp-sub--light">

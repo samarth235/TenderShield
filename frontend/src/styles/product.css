@@ -1343,3 +1343,61 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------ ambient motion */
+
+/* Contour lines behind the hero; faded toward the copy so text stays on a quiet ground. */
+.pp-hero__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(85% 90% at 72% 45%, black 20%, transparent 78%);
+}
+
+/* Headline: each line rises out of its own mask. */
+.pp-reveal__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.pp-reveal__line > span {
+  display: inline-block;
+  animation: pp-line-up 900ms cubic-bezier(0.8, 0, 0.3, 1) both;
+}
+
+.pp-reveal__line:nth-child(2) > span {
+  animation-delay: 110ms;
+}
+
+/* The h1 is the hero's first child; let the masked lines do its entrance instead. */
+.pp-hero[data-enter] .pp-hero__copy > h1.pp-reveal {
+  animation: none;
+}
+
+@keyframes pp-line-up {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.pp-frame__stats b {
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-close {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pp-close__dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(38% 42% at 50% 50%, rgb(0 0 0 / 0.3), black 100%);
+}
