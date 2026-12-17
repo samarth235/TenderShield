@@ -1,0 +1,226 @@
+{
+  "bidders": [
+    {
+      "vendor_id": "UJ-A",
+      "name": "Veltrix Urban Systems Pvt. Ltd.",
+      "gstin": "23AAKCV5821R1ZQ",
+      "registered_address": "Plot No. 27, Sector C, Sanwer Road Industrial Area, Indore, Madhya Pradesh 452015",
+      "phone": "+91 731 400 5521",
+      "email": "tenders@veltrix-urban.example",
+      "directors": [
+        {
+          "name": "Nikhil Vardhan Joshi",
+          "din": "09413207",
+          "role": "Director"
+        },
+        {
+          "name": "Pallavi Mehta",
+          "din": "09102288",
+          "role": "Director"
+        }
+      ],
+      "amount_cr": 3.41,
+      "submitted_at": "2025-12-01T16:58:12+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 21.6,
+        "net_worth_cr": 6.8,
+        "years_in_operation": 9,
+        "similar_projects_5y": 3,
+        "similar_projects_value_cr": 6.2,
+        "technical_staff": 38,
+        "iso9001_valid_until": "2027-03-31",
+        "iso27001_valid_until": "2027-01-31",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "ownership_disclosure": true,
+        "power_of_attorney": true,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    },
+    {
+      "vendor_id": "UJ-B",
+      "name": "Corvanta Infotech Private Limited",
+      "gstin": "23AAFCC7740M1Z2",
+      "registered_address": "Plot 27, Sec-C, Sanwer Rd Indl. Area, Indore (M.P.) - 452015",
+      "phone": "+91 731 400 5534",
+      "email": "bids@corvanta-infotech.example",
+      "directors": [
+        {
+          "name": "N. V. Joshi",
+          "din": "09413207",
+          "role": "Director"
+        },
+        {
+          "name": "Saurabh Tiwari",
+          "din": "09566120",
+          "role": "Director"
+        }
+      ],
+      "amount_cr": 3.47,
+      "submitted_at": "2025-12-01T17:04:40+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 17.9,
+        "net_worth_cr": 4.1,
+        "years_in_operation": 7,
+        "similar_projects_5y": 2,
+        "similar_projects_value_cr": 5.4,
+        "technical_staff": 27,
+        "iso9001_valid_until": "2026-10-31",
+        "iso27001_valid_until": "2026-09-30",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "ownership_disclosure": true,
+        "power_of_attorney": true,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    },
+    {
+      "vendor_id": "UJ-C",
+      "name": "Sarvatra Mobility Solutions Ltd.",
+      "gstin": "27AABCS3398K1ZW",
+      "registered_address": "Unit 1104, Lodha Supremus, Wagle Estate, Thane West, Maharashtra 400604",
+      "phone": "+91 22 4091 7700",
+      "email": "contracts@sarvatra-mobility.example",
+      "directors": [
+        {
+          "name": "Arvind Kulkarni",
+          "din": "07240561",
+          "role": "Managing Director"
+        },
+        {
+          "name": "Dr. Revati Sathe",
+          "din": "08827614",
+          "role": "Independent Director"
+        }
+      ],
+      "amount_cr": 3.72,
+      "submitted_at": "2025-11-28T12:14:05+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 64.0,
+        "net_worth_cr": 22.5,
+        "years_in_operation": 16,
+        "similar_projects_5y": 5,
+        "similar_projects_value_cr": 18.4,
+        "technical_staff": 112,
+        "iso9001_valid_until": "2027-08-31",
+        "iso27001_valid_until": "2027-06-30",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "ownership_disclosure": true,
+        "power_of_attorney": true,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    },
+    {
+      "vendor_id": "UJ-D",
+      "name": "Trivenor Networks Pvt. Ltd.",
+      "gstin": "23AADCT6624P1Z9",
+      "registered_address": "E-5/112, Arera Colony, Bhopal, Madhya Pradesh 462016",
+      "phone": "+91 755 426 3380",
+      "email": "projects@trivenor-networks.example",
+      "directors": [
+        {
+          "name": "Imran Siddiqui",
+          "din": "08350973",
+          "role": "Director"
+        },
+        {
+          "name": "Dr. Revati Sathe",
+          "din": "08827614",
+          "role": "Independent Director"
+        }
+      ],
+      "amount_cr": 3.55,
+      "submitted_at": "2025-11-30T19:41:22+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 12.3,
+        "net_worth_cr": 3.9,
+        "years_in_operation": 8,
+        "similar_projects_5y": 2,
+        "similar_projects_value_cr": 4.1,
+        "technical_staff": 31,
+        "iso9001_valid_until": "2026-12-31",
+        "iso27001_valid_until": "2027-02-28",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "ownership_disclosure": true,
+        "power_of_attorney": true,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    },
+    {
+      "vendor_id": "UJ-E",
+      "name": "Pellucid Traffic Labs Pvt. Ltd.",
+      "gstin": "08AAGCP3307H1ZC",
+      "registered_address": "G-18, RIICO Industrial Area, Sitapura, Jaipur, Rajasthan 302022",
+      "phone": "+91 141 277 0915",
+      "email": "tender.cell@pellucid-labs.example",
+      "directors": [
+        {
+          "name": "Kavita Rathore",
+          "din": "07981346",
+          "role": "Director"
+        },
+        {
+          "name": "Manish Agarwal",
+          "din": "08014452",
+          "role": "Director"
+        }
+      ],
+      "amount_cr": 3.29,
+      "submitted_at": "2025-11-29T15:22:51+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 19.4,
+        "net_worth_cr": 5.2,
+        "years_in_operation": 11,
+        "similar_projects_5y": 3,
+        "similar_projects_value_cr": 7.0,
+        "technical_staff": 44,
+        "iso9001_valid_until": "2026-07-31",
+        "iso27001_valid_until": "2025-10-31",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "ownership_disclosure": true,
+        "power_of_attorney": true,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    },
+    {
+      "vendor_id": "UJ-F",
+      "name": "Orbiq Infra Services LLP",
+      "gstin": "29AAJFO6610B1ZK",
+      "registered_address": "No. 41, 2nd Floor, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038",
+      "phone": "+91 80 4718 2260",
+      "email": "info@orbiq-infra.example",
+      "directors": [],
+      "amount_cr": 3.63,
+      "submitted_at": "2025-12-01T11:37:09+05:30",
+      "facts": {
+        "avg_annual_turnover_cr": 16.2,
+        "net_worth_cr": 2.7,
+        "years_in_operation": 5,
+        "similar_projects_5y": 2,
+        "similar_projects_value_cr": 4.6,
+        "technical_staff": 24,
+        "iso9001_valid_until": "2027-01-31",
+        "iso27001_valid_until": "2026-12-31",
+        "gst_registered": true,
+        "pan_available": true,
+        "blacklisted": false,
+        "power_of_attorney": false,
+        "emd_amount_lakh": 3.6,
+        "bid_validity_days": 180
+      }
+    }
+  ]
+}

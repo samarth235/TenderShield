@@ -5,6 +5,8 @@ from collections import Counter
 from app.db import fetch_all, get_artifact, session
 from app.demo.market import gstin
 
+from app.demo.ujjain import UJJAIN_TENDER_ID
+
 from .conftest import TENDER
 
 
@@ -15,8 +17,10 @@ def test_gstin_check_digit():
 
 def test_market_shape(analyzed):
     with session() as conn:
-        bids = fetch_all(conn, "SELECT tender_id, vendor_id, outcome FROM bids WHERE tender_id != ?", (TENDER,))
-        vendors = fetch_all(conn, "SELECT vendor_id, meta FROM vendors")
+        # History only: leave out both built-in current tenders and the Ujjain bidders.
+        bids = fetch_all(conn, "SELECT tender_id, vendor_id, outcome FROM bids WHERE tender_id NOT IN (?, ?)",
+                         (TENDER, UJJAIN_TENDER_ID))
+        vendors = [v for v in fetch_all(conn, "SELECT vendor_id, meta FROM vendors") if v["meta"].get("source") != "upload"]
     per_tender = Counter(b["tender_id"] for b in bids)
     assert len(per_tender) == 480
     assert 3.0 <= sum(per_tender.values()) / len(per_tender) <= 5.0

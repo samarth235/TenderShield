@@ -47,6 +47,32 @@ check, which also makes the seven works add up to the ₹46.84 cr total reported
 (`POST /api/uploads/{tender_id}/bidders.csv`). The app has no upload button for it yet. Use the API docs
 at http://localhost:8010/docs to send it.
 
+## 5. Real ITMS tender: Ujjain USCL/404
+
+`5-ujjain-itms-USCL-404/` is an ITMS tender like TN-2026-014, built on a real one: Ujjain Smart City
+Limited's O&M of ITMS tender (NIT USCL/404, November 2025, Rs. 3.6 crore). The tender clauses and BOQ
+quantities are real; the six bidders are fictitious, with planted cases. Like TN-2026-014 it is
+preloaded: `make seed` (and the demo load) adds both tenders and analyses them, so it is already in
+**Tenders > Existing tenders**. The folder holds the same files for uploading by hand.
+
+## Loading datasets in one command
+
+Each dataset folder has a `dataset.json` manifest with the tender's title, department, value, dates,
+BOQ and bidders. With the backend running, load one folder or all of them:
+
+```bash
+backend/.venv/bin/python backend/scripts/load_dataset.py demo-datasets/5-ujjain-itms-USCL-404
+```
+
+```bash
+backend/.venv/bin/python backend/scripts/load_dataset.py --all
+```
+
+The loader adds to the database and never wipes it. Each tender gets a fixed id (`USCL-404`,
+`WB-UKAI-OP00460403`, ...), so running it again skips what is already loaded. To switch the demo
+between tenders, use the tender picker at the top of the app. To add a new dataset, make a folder
+with a `dataset.json` like the Ujjain one. Use `--api` (or `TS_API`) if the backend is not on port 8000.
+
 ## Suggested demo order
 
 1. **Tenders:** upload `ukai-dam-gujarat-OP00460403.pdf`.

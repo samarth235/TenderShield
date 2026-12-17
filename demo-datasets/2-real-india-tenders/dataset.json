@@ -1,0 +1,32 @@
+[
+  {
+    "tender_id": "WB-UKAI-OP00460403",
+    "tender_pdf": "ukai-dam-gujarat-OP00460403.pdf",
+    "title": "Seven civil and electro-mechanical works at Ukai Dam, Gujarat (World Bank OP00460403)",
+    "department": "Second Dam Rehabilitation and Improvement Project, Gujarat",
+    "estimated_value_cr": 46.84,
+    "published_on": "2026-08-04",
+    "boq": "../3-boq/ukai-dam-boq.csv"
+  },
+  {
+    "tender_id": "WB-GURUGRAM-OP00471901",
+    "tender_pdf": "gurugram-metro-viaduct-OP00471901.pdf",
+    "title": "Construction of viaduct and elevated stations, Pkg-2, Gurugram Metro (World Bank OP00471901)",
+    "department": "Gurugram Metro Rail Project, Haryana",
+    "published_on": "2026-09-30"
+  },
+  {
+    "tender_id": "WB-BAGESHWAR-OP00464558",
+    "tender_pdf": "bageshwar-substation-uttarakhand-OP00464558.pdf",
+    "title": "EPC restoration of 132 kV GIS Bageshwar sub-station (World Bank OP00464558)",
+    "department": "Uttarakhand Disaster Preparedness and Resilience Project",
+    "published_on": "2026-08-25"
+  },
+  {
+    "tender_id": "WB-MILLET-OP00474853",
+    "tender_pdf": "millet-plant-maharashtra-OP00474853.pdf",
+    "title": "Integrated millet processing and value addition plant, Maharashtra (World Bank OP00474853)",
+    "department": "Maharashtra Agribusiness and Rural Transformation (SMART) Project",
+    "published_on": "2026-10-13"
+  }
+]

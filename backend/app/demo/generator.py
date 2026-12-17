@@ -1,5 +1,8 @@
 """Deterministic synthetic dataset for the demonstration tender (Demo Mode).
 
+Also adds the second built-in tender, USCL-404 (``ujjain.py``). Callers that analyse the demo should
+analyse every id in ``DEMO_TENDER_IDS``.
+
 Produces a registry of 180 contractors, 480 historical tenders with five years of award
 records (``market.py`` / ``history.py``), the current tender TN-2026-014 with six bidders,
 and the full PDF document package.
@@ -19,6 +22,10 @@ from . import documents as docs
 from .history import build_history
 from .market import build_registry, gstin, registry_meta
 from .scenario import BIDDER_FACTS, BIDDERS, CURRENT_BIDS, DEMO_TENDER, DEMO_TENDER_ID
+from .ujjain import load_ujjain
+
+
+DEMO_TENDER_IDS = (DEMO_TENDER_ID, "USCL-404")
 
 
 def _gstin(vendor: dict) -> str:
@@ -82,6 +89,8 @@ def load_demo() -> dict:
         put_artifact(conn, DEMO_TENDER_ID, "demo_ground_truth", {"bid_vendor": truth, "planted_tenders": planted}, now)
 
         registered = render_documents(conn, tender_dir, settings.random_seed)
+        # The second built-in tender: real Ujjain ITMS clauses with synthetic bidders.
+        ujjain = load_ujjain(conn)
 
     return {
         "tender_id": DEMO_TENDER_ID,
@@ -92,6 +101,7 @@ def load_demo() -> dict:
         "registered_vendors": len(vendors),
         "historical_bid_records": len(hist_bids),
         "documents": registered,
+        "also_loaded": [ujjain],
     }
 
 

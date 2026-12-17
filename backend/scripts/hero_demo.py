@@ -69,6 +69,8 @@ def main() -> int:
 
     step(2, "Analyse (AI extraction -> compliance -> graph -> intelligence -> reasoning)")
     report = ok(c.post(f"/api/tenders/{TENDER}/analyze"))
+    for extra in loaded.get("also_loaded", []):
+        ok(c.post(f"/api/tenders/{extra['tender_id']}/analyze"))
     for s in report["stages"]:
         print(f"  {s['stage']:<22} {s['duration_ms']:>7.1f} ms")
 
